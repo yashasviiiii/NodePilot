@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User{
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  config Config[]
+  services Services[]
+}
+
+model Config{
+  id String @id @default(uuid())
+  version String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  services Services[]
+  userId String
+  user User @relation(fields: [userId],references: [id])
+
+  @@unique([version,userId])
+
+}
+model Services{
+  id String @id @default(uuid())
+  name String @unique
+  image String 
+  desired_state Int 
+  current_state Int @default(0)
+  env Json
+  ports Json
+  volumes Json
+  healthCheck Json?
+  nodeSelector String?
+  autoscaling Json?
+  simulatedCpu Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  configId String
+  config Config @relation(fields: [configId],references: [id])
+  userId String
+  user User @relation(fields: [userId],references: [id])
+  outbox_service Outbox_Service[]
+
+  @@unique([name,configId])
+  }
+
+model Outbox_Service{
+  id String @id @default(uuid())
+  serviceId String
+  service Services @relation(fields: [serviceId],references: [id])
+  status String @default("PENDING") 
+  createdAt DateTime @default(now())
+  processedAt DateTime?
+}

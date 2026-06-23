@@ -1,0 +1,24 @@
+version: "v1"
+services:
+  nginx:
+    image: nginx:latest
+    replicas: 2
+    ports:
+      - "8080:80"
+    env:
+      APP_ENV: development
+    nodeSelector: "Node-C"
+    healthCheck:
+      path: "/"
+      port: 80
+      interval: 10
+      timeout: 3
+  redis-cache:
+    image: redis:alpine
+    replicas: 1
+    ports:
+      - "6380:6379"
+    autoscaling:
+      minReplicas: 1
+      maxReplicas: 4
+      targetCPUUtilizationPercentage: 80

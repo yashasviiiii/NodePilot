@@ -1,0 +1,26 @@
+{
+  "name": "processor",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsc -b && node dist/index.js"
+  },
+  "devDependencies": {
+    "@repo/queue": "*",
+    "@repo/db" : "*",
+    "@repo/kafka-service":"*"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/dockerode": "^3.3.44",
+    "bullmq": "^5.61.0",
+    "dockerode": "^4.0.9",
+    "dotenv": "^16.4.5",
+    "ioredis": "^5.8.1"
+  }
+
+}

@@ -1,0 +1,22 @@
+{
+  "name": "watcher-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc -b && node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dockerode": "^4.0.9",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@repo/db": "*",
+    "@repo/queue": "*",
+    "@types/dockerode": "^3.3.44"
+  }
+}
