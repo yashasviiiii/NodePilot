@@ -7,7 +7,7 @@
 ---
 
 
-# Omrenetes — Mini Kubernetes-Orchestrator
+# Omrenetes
 
 A lightweight event-driven container orchestration system built with Node.js, TypeScript, Docker, BullMQ, Kafka, and PostgreSQL.  
 
